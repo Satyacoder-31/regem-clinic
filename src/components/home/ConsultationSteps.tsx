@@ -16,7 +16,7 @@ export function ConsultationSteps() {
         {CONSULTATION_STEPS.map((step, i) => (
           <Reveal key={step.id} delay={i * 0.08} as="li" className="h-full list-none">
             <div className="card card-hover flex h-full flex-col p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-maroon-600 font-serif text-lg text-cream">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-gradient font-serif text-lg text-cream ring-1 ring-gold-300/50">
                 {step.id}
               </span>
               <h3 className="mt-4 font-serif text-lg text-charcoal">{step.title}</h3>

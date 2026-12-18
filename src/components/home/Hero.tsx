@@ -64,6 +64,15 @@ export function Hero() {
           </defs>
           <rect width="100%" height="100%" fill="url(#cells)" />
         </svg>
+        <svg
+          className="absolute inset-0 h-full w-full opacity-[0.05] mix-blend-overlay"
+          aria-hidden="true"
+        >
+          <filter id="rgm-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#rgm-noise)" />
+        </svg>
         <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-cream" />
       </div>
 
@@ -98,6 +107,7 @@ export function Hero() {
               text="Your Own Healing Kit."
               delay={0.55}
               trigger="mount"
+              className="italic"
               wordClassName="bg-gradient-to-r from-gold-200 via-gold-400 to-gold-200 bg-clip-text text-transparent"
             />
           </h1>

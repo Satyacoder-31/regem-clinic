@@ -47,6 +47,15 @@ export function DoctorHighlight() {
             discussed candidly: what is established, what is{' '}
             <em>being studied</em>, and what is realistic for you.
           </p>
+          <blockquote className="mt-7 border-l-2 border-gold-400 pl-5">
+            <p className="font-serif text-lg italic leading-relaxed text-charcoal">
+              “My job is to tell you what the evidence supports, what it doesn’t, and what your
+              realistic options are.”
+            </p>
+            <footer className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">
+              — {CLINIC.doctor.name}
+            </footer>
+          </blockquote>
           <Link to="/dr-vijay-bhaskar" className="btn-outline mt-7">
             View full profile
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

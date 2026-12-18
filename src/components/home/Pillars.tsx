@@ -31,12 +31,22 @@ export function Pillars() {
             <Reveal key={pillar.id} delay={i * 0.08}>
               <Link
                 to={pillar.href}
-                className="card card-hover group flex h-full flex-col p-7"
+                className="card card-hover group relative flex h-full flex-col overflow-hidden p-7"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gradient-soft text-maroon-600 transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-serif text-xl text-charcoal">{pillar.title}</h3>
+                {/* gold sweep on hover */}
+                <span
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 rounded-t-3xl bg-gold-sheen transition-transform duration-500 group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+                <div className="flex items-start justify-between">
+                  <span className="font-serif text-4xl leading-none text-gold-300/70 transition-colors duration-300 group-hover:text-gold-400">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gradient text-cream shadow-gold transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-6 font-serif text-xl text-charcoal">{pillar.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal-muted">
                   {pillar.blurb}
                 </p>

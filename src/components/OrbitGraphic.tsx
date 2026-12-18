@@ -48,6 +48,15 @@ export function OrbitGraphic({ className }: OrbitGraphicProps) {
       {/* soft golden halo */}
       <div className="absolute inset-8 rounded-full bg-gold-sheen opacity-25 blur-3xl" aria-hidden="true" />
 
+      {/* breathing glow behind the silhouette */}
+      <div
+        className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-300/25 blur-2xl motion-safe:animate-pulse"
+        aria-hidden="true"
+      />
+
+      {/* inner dashed orbit — counter-direction depth ring */}
+      <div className="absolute inset-[16%] rounded-full border border-dashed border-gold-300/30" aria-hidden="true" />
+
       {/* rotating ring: track + nodes; inner content counter-rotates to stay upright */}
       <div
         className={cn(

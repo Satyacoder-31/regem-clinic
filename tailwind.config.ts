@@ -77,6 +77,7 @@ export default {
         'spin-slower-rev': 'spin-rev 55s linear infinite',
         float: 'float 7s ease-in-out infinite',
         'cell-divide': 'cell-divide 1.4s ease-in-out infinite',
+        marquee: 'marquee 32s linear infinite',
       },
       keyframes: {
         'pulse-soft': {
@@ -95,6 +96,10 @@ export default {
           '0%': { transform: 'translateX(-14px) scale(0.9)' },
           '50%': { transform: 'translateX(0) scale(1.05)' },
           '100%': { transform: 'translateX(14px) scale(0.9)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
         },
       },
     },

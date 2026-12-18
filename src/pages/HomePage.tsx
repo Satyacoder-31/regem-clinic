@@ -1,7 +1,9 @@
 import { Hero } from '@/components/home/Hero';
+import { Ticker } from '@/components/home/Ticker';
 import { Pillars } from '@/components/home/Pillars';
 import { DoctorHighlight } from '@/components/home/DoctorHighlight';
 import { ConsultationSteps } from '@/components/home/ConsultationSteps';
+import { ConditionsCloud } from '@/components/home/ConditionsCloud';
 import { TherapiesTeaser } from '@/components/home/TherapiesTeaser';
 import { FaqTeaser } from '@/components/home/FaqTeaser';
 import { LocationCta } from '@/components/home/LocationCta';
@@ -18,9 +20,11 @@ export function HomePage() {
         path="/"
       />
       <Hero />
+      <Ticker />
       <Pillars />
       <DoctorHighlight />
       <ConsultationSteps />
+      <ConditionsCloud />
       <TherapiesTeaser />
       <FaqTeaser />
       <LocationCta />
