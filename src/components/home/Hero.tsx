@@ -92,11 +92,12 @@ export function Hero() {
           </motion.p>
 
           <h1 className="mt-6 font-serif text-display-xl leading-[1.04] text-cream">
-            <RevealWords text="Stem Cell —" delay={0.25} />
+            <RevealWords text="Stem Cell —" delay={0.25} trigger="mount" />
             <br />
             <RevealWords
               text="Your Own Healing Kit."
               delay={0.55}
+              trigger="mount"
               wordClassName="bg-gradient-to-r from-gold-200 via-gold-400 to-gold-200 bg-clip-text text-transparent"
             />
           </h1>

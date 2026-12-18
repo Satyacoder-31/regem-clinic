@@ -4,6 +4,7 @@ import { Menu, Phone, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { CLINIC } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import { scrollToTop } from '@/hooks/useLenis';
 
 const NAV = [
   { label: 'About', href: '/about' },
@@ -22,7 +23,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/85 backdrop-blur-md">
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-20">
-        <Link to="/" className="shrink-0" aria-label="ReGenM Clinic — home">
+        <Link to="/" onClick={scrollToTop} className="shrink-0" aria-label="ReGenM Clinic — home">
           <Logo />
         </Link>
 

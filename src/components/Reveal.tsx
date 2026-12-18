@@ -37,15 +37,25 @@ export function RevealWords({
   className,
   wordClassName,
   delay = 0,
+  /** 'view' = animate when scrolled into view; 'mount' = animate immediately (above-the-fold heroes). */
+  trigger = 'view',
 }: {
   text: string;
   className?: string;
   /** Classes applied to each word (e.g. gradient text). */
   wordClassName?: string;
   delay?: number;
+  trigger?: 'view' | 'mount';
 }) {
   const reduced = useReducedMotion();
   const words = text.split(' ');
+
+  // 'mount' avoids the IntersectionObserver race when the element is already
+  // in view on client-side navigation (e.g. clicking the logo → home).
+  const triggerProps =
+    trigger === 'mount'
+      ? { animate: { y: 0, opacity: 1 } }
+      : { whileInView: { y: 0, opacity: 1 }, viewport: { once: true } };
 
   return (
     <span className={className} aria-label={text}>
@@ -54,8 +64,7 @@ export function RevealWords({
           <motion.span
             className={cn('inline-block will-change-transform', wordClassName)}
             initial={{ y: reduced ? 0 : '110%', opacity: reduced ? 0 : 1 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
+            {...triggerProps}
             transition={{
               duration: reduced ? 0.3 : 0.65,
               delay: reduced ? 0 : delay + i * 0.06,
