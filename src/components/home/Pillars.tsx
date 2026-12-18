@@ -1,0 +1,54 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Dna, ScanFace, Syringe, Stethoscope } from 'lucide-react';
+import { PILLARS } from '@/lib/constants';
+import { Reveal } from '@/components/Reveal';
+
+const ICONS: Record<string, typeof Syringe> = {
+  'stem-cell': Stethoscope,
+  aesthetics: ScanFace,
+  genetics: Dna,
+  'day-care': Syringe,
+};
+
+/** The "under one roof" pillars — Stem Cell, Aesthetics, Genetics, Day Care. */
+export function Pillars() {
+  return (
+    <section className="container-x section-pad" aria-labelledby="pillars-heading">
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <p className="eyebrow">Under One Roof</p>
+        <h2 id="pillars-heading" className="mt-3 font-serif text-display-lg text-charcoal">
+          Complete regenerative care, <span className="text-brand-gradient">four specialities</span>
+        </h2>
+        <p className="mt-4 text-charcoal-muted">
+          One clinic, one doctor-led team, four areas of practice working together on your plan.
+        </p>
+      </Reveal>
+
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PILLARS.map((pillar, i) => {
+          const Icon = ICONS[pillar.id];
+          return (
+            <Reveal key={pillar.id} delay={i * 0.08}>
+              <Link
+                to={pillar.href}
+                className="card card-hover group flex h-full flex-col p-7"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gradient-soft text-maroon-600 transition-transform duration-300 group-hover:scale-105">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-serif text-xl text-charcoal">{pillar.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal-muted">
+                  {pillar.blurb}
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600">
+                  Learn more
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </Reveal>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

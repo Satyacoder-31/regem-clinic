@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Static sitemap for Phase 5. Condition pages generated from src/lib/content.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.regenmclinic.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.regenmclinic.com/about</loc></url>
+  <url><loc>https://www.regenmclinic.com/dr-vijay-bhaskar</loc></url>
+  <url><loc>https://www.regenmclinic.com/therapies</loc><priority>0.9</priority></url>
+  <url><loc>https://www.regenmclinic.com/aesthetics</loc></url>
+  <url><loc>https://www.regenmclinic.com/genetics</loc></url>
+  <url><loc>https://www.regenmclinic.com/day-care</loc></url>
+  <url><loc>https://www.regenmclinic.com/why-regenm</loc></url>
+  <url><loc>https://www.regenmclinic.com/gallery</loc></url>
+  <url><loc>https://www.regenmclinic.com/patient-stories</loc></url>
+  <url><loc>https://www.regenmclinic.com/blog</loc></url>
+  <url><loc>https://www.regenmclinic.com/faqs</loc></url>
+  <url><loc>https://www.regenmclinic.com/book</loc><priority>0.9</priority></url>
+  <url><loc>https://www.regenmclinic.com/contact</loc></url>
+  <url><loc>https://www.regenmclinic.com/privacy-policy</loc></url>
+  <url><loc>https://www.regenmclinic.com/terms</loc></url>
+  <url><loc>https://www.regenmclinic.com/medical-disclaimer</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/knee-joint</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/hair-skin</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/wound-care</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/fertility</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/sexual-wellness</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/nerve-tissue-repair</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/autoimmune</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/lifestyle-diabetes</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/neurodegenerative</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/eye-disorders</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/vascular-migraine</loc></url>
+  <url><loc>https://www.regenmclinic.com/conditions/developmental-delay</loc></url>
+</urlset>

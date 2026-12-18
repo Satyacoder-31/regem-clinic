@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-maroon: #7a0f12;
+    --color-gold: #c8932a;
+    --color-cream: #fbf1e4;
+    --color-charcoal: #2b2724;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold-300/60 text-maroon-800;
+  }
+
+  /* honour reduced-motion globally as a safety net */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 py-3
+      text-sm font-semibold text-cream shadow-soft transition-all duration-300
+      hover:bg-maroon-700 hover:shadow-card hover:-translate-y-0.5
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-sheen px-6 py-3
+      text-sm font-semibold text-maroon-900 shadow-gold transition-all duration-300
+      hover:-translate-y-0.5 hover:brightness-105
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon-600;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/20
+      bg-white/60 px-6 py-3 text-sm font-semibold text-charcoal backdrop-blur
+      transition-all duration-300 hover:border-gold-500 hover:text-maroon-600
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500;
+  }
+
+  .card {
+    @apply rounded-3xl border border-charcoal/10 bg-white/80 shadow-card backdrop-blur-sm
+      transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:shadow-soft hover:border-gold-400/50;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-600;
+  }
+
+  .text-brand-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-maroon-600 via-maroon-500 to-gold-500;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+}
