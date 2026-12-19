@@ -6,7 +6,7 @@ import { MessageCircle, CalendarCheck, MapPin, Award, ShieldCheck, Phone, Chevro
 import { motion, useReducedMotion } from 'framer-motion';
 import { CLINIC, INVESTIGATIONAL_NOTICE } from '@/lib/constants';
 import { RevealWords } from '@/components/Reveal';
-import { OrbitGraphic } from '@/components/OrbitGraphic';
+import { HeroVisual } from '@/components/HeroVisual';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -169,7 +169,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="absolute inset-0 -z-10 rounded-full bg-gold-400/20 blur-[110px]" aria-hidden="true" />
-          <OrbitGraphic />
+          <HeroVisual />
 
           {/* hover hint */}
           <motion.p
@@ -177,7 +177,7 @@ export function Hero() {
             className="mt-2 flex items-center justify-center gap-2 text-xs font-medium text-cream/60"
           >
             <MousePointer2 className="h-3.5 w-3.5 text-gold-300" aria-hidden="true" />
-            Hover the organs to explore the body systems we support
+            Hover a body system to see how we may help support it
           </motion.p>
 
           {/* floating badge */}
@@ -185,7 +185,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.3 }}
-            className="absolute -bottom-2 left-0 hidden rounded-3xl border border-gold-300/30 bg-maroon-900/50 p-5 shadow-card backdrop-blur-md md:block lg:-left-4"
+            className="absolute -bottom-2 left-1/2 hidden -translate-x-1/2 rounded-3xl border border-gold-300/30 bg-maroon-900/50 p-5 shadow-card backdrop-blur-md md:block"
           >
             <p className="text-[0.6rem] font-semibold uppercase tracking-[0.25em] text-gold-300">Under one roof</p>
             <p className="mt-2 font-serif text-2xl leading-none text-cream">
