@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { CLINIC, INVESTIGATIONAL_NOTICE } from '@/lib/constants';
 import { RevealWords } from '@/components/Reveal';
 import { HeroVisual } from '@/components/HeroVisual';
+import { HeroBackdrop } from '@/components/HeroBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,36 +45,7 @@ export function Hero() {
     <section ref={sectionRef} className="relative overflow-hidden">
       {/* ---------- parallax background ---------- */}
       <div ref={bgRef} className="absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-brand-gradient" />
-        {/* depth glows */}
-        <div className="absolute -right-48 top-1/3 h-[720px] w-[720px] rounded-full bg-gold-400/25 blur-[160px]" />
-        <div className="absolute -left-40 -top-40 h-[480px] w-[480px] rounded-full bg-maroon-900/60 blur-[140px]" />
-        {/* cellular pattern — masked so it fades instead of repeating loudly */}
-        <svg
-          className="absolute inset-0 h-full w-full opacity-[0.14]"
-          style={{ maskImage: 'radial-gradient(ellipse 90% 80% at 68% 42%, black 25%, transparent 78%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 80% at 68% 42%, black 25%, transparent 78%)' }}
-        >
-          <defs>
-            <pattern id="cells" width="160" height="160" patternUnits="userSpaceOnUse">
-              <circle cx="42" cy="42" r="34" fill="none" stroke="#EBC56E" strokeWidth="1.1" />
-              <circle cx="42" cy="42" r="12" fill="#EBC56E" opacity="0.5" />
-              <circle cx="128" cy="112" r="24" fill="none" stroke="#F3DB9E" strokeWidth="0.9" />
-              <circle cx="128" cy="112" r="8" fill="#F3DB9E" opacity="0.45" />
-              <circle cx="118" cy="26" r="7" fill="none" stroke="#EBC56E" strokeWidth="0.8" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#cells)" />
-        </svg>
-        <svg
-          className="absolute inset-0 h-full w-full opacity-[0.05] mix-blend-overlay"
-          aria-hidden="true"
-        >
-          <filter id="rgm-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#rgm-noise)" />
-        </svg>
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-cream" />
+        <HeroBackdrop fadeTo="none" />
       </div>
 
       {/* ---------- floating gold cells (decorative) ---------- */}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { HeroBackdrop } from '@/components/HeroBackdrop';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -8,22 +9,13 @@ interface PageHeroProps {
   lead?: string;
 }
 
-/** Shared inner-page hero: maroon band with golden cell pattern. */
+/** Shared inner-page hero on the new maroon-luxe backdrop. */
 export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
   const reduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-brand-gradient">
-      <svg className="absolute inset-0 h-full w-full opacity-[0.12]" aria-hidden="true">
-        <defs>
-          <pattern id={`cells-${eyebrow.replace(/\W/g, '')}`} width="140" height="140" patternUnits="userSpaceOnUse">
-            <circle cx="34" cy="34" r="28" fill="none" stroke="#EBC56E" strokeWidth="1.4" />
-            <circle cx="34" cy="34" r="10" fill="#EBC56E" opacity="0.55" />
-            <circle cx="108" cy="96" r="18" fill="none" stroke="#F3DB9E" strokeWidth="1.1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#cells-${eyebrow.replace(/\W/g, '')})`} />
-      </svg>
+    <section className="relative overflow-hidden">
+      <HeroBackdrop />
 
       <div className="container-x relative py-14 sm:py-16 lg:py-20">
         <motion.p

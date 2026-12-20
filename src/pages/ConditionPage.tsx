@@ -4,6 +4,7 @@ import { CtaBand } from '@/components/CtaBand';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { Reveal } from '@/components/Reveal';
 import { Seo } from '@/components/Seo';
+import { HeroBackdrop } from '@/components/HeroBackdrop';
 import { CONDITIONS } from '@/lib/content';
 import { MEDICAL_DISCLAIMER } from '@/lib/constants';
 
@@ -40,8 +41,9 @@ export function ConditionPage() {
         path={`/conditions/${condition.slug}`}
       />
 
-      <section className="bg-brand-gradient py-14 sm:py-16">
-        <div className="container-x">
+      <section className="relative overflow-hidden">
+        <HeroBackdrop />
+        <div className="container-x relative py-14 sm:py-16">
           <Link
             to="/therapies"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300 hover:text-gold-200"
