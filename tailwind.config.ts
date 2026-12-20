@@ -78,6 +78,8 @@ export default {
         float: 'float 7s ease-in-out infinite',
         'cell-divide': 'cell-divide 1.4s ease-in-out infinite',
         marquee: 'marquee 32s linear infinite',
+        'node-glow': 'node-glow 2.6s ease-in-out infinite',
+        'stroke-flow': 'stroke-flow 2.2s linear infinite',
       },
       keyframes: {
         'pulse-soft': {
@@ -100,6 +102,14 @@ export default {
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
+        },
+        'node-glow': {
+          '0%, 100%': { opacity: '0.25' },
+          '50%': { opacity: '1' },
+        },
+        'stroke-flow': {
+          from: { strokeDashoffset: '0' },
+          to: { strokeDashoffset: '-56' },
         },
       },
     },

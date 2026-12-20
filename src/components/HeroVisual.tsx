@@ -45,9 +45,92 @@ function polar(deg: number, r = 50) {
   };
 }
 
+/* ---------------- DNA helix geometry ---------------- */
+
+const HELIX = (() => {
+  const N = 30;
+  const H = 300;
+  const PAD = 16;
+  const CX = 80;
+  const R = 42;
+  const TURNS = 1.4;
+  const pts: Array<{ y: number; x1: number; x2: number; depth: number }> = [];
+  for (let i = 0; i <= N; i++) {
+    const y = PAD + (i / N) * (H - PAD * 2);
+    const ang = (i / N) * Math.PI * 2 * TURNS;
+    pts.push({
+      y,
+      x1: CX + R * Math.cos(ang),
+      x2: CX - R * Math.cos(ang),
+      depth: Math.sin(ang), // -1 (behind) … 1 (front)
+    });
+  }
+  return pts;
+})();
+
+function strandPath(key: 'x1' | 'x2') {
+  return (
+    'M ' +
+    HELIX.map((p) => `${p[key].toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')
+  );
+}
+
+/** Animated golden DNA double helix: shimmering base pairs + traveling light. */
+function Helix() {
+  return (
+    <svg viewBox="0 0 160 300" className="h-full w-auto" aria-hidden="true">
+      <defs>
+        <linearGradient id="helix-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#F3DB9E" />
+          <stop offset="50%" stopColor="#E2AE43" />
+          <stop offset="100%" stopColor="#C8932A" />
+        </linearGradient>
+      </defs>
+
+      {/* base-pair rungs — shimmer travels down */}
+      {HELIX.map((p, i) =>
+        i < HELIX.length - 1 ? (
+          <line
+            key={`rung-${i}`}
+            x1={p.x1}
+            y1={p.y}
+            x2={p.x2}
+            y2={p.y}
+            stroke="#E2AE43"
+            strokeWidth={1.5}
+            opacity={0.12 + 0.42 * ((p.depth + 1) / 2)}
+            className="animate-node-glow"
+            style={{ animationDelay: `${i * 0.09}s` }}
+          />
+        ) : null,
+      )}
+
+      {/* strands */}
+      <path d={strandPath('x1')} fill="none" stroke="url(#helix-gold)" strokeWidth={3.2} strokeLinecap="round" opacity={0.95} />
+      <path d={strandPath('x2')} fill="none" stroke="url(#helix-gold)" strokeWidth={3.2} strokeLinecap="round" opacity={0.95} />
+
+      {/* traveling light along the strands */}
+      <path d={strandPath('x1')} fill="none" stroke="#FDF3DC" strokeWidth={3.2} strokeLinecap="round" strokeDasharray="3 25" className="animate-stroke-flow" opacity={0.9} />
+      <path d={strandPath('x2')} fill="none" stroke="#FDF3DC" strokeWidth={3.2} strokeLinecap="round" strokeDasharray="3 25" className="animate-stroke-flow" style={{ animationDelay: '1.1s' }} opacity={0.9} />
+
+      {/* strand nodes */}
+      {HELIX.map((p, i) => {
+        const t = (p.depth + 1) / 2;
+        const r = 2.4 + 1.6 * t;
+        return (
+          <g key={`nodes-${i}`}>
+            <circle cx={p.x1} cy={p.y} r={r} fill="#F3DB9E" opacity={0.5 + 0.5 * t} className="animate-node-glow" style={{ animationDelay: `${i * 0.09}s` }} />
+            <circle cx={p.x2} cy={p.y} r={r} fill="#E2AE43" opacity={0.5 + 0.5 * (1 - t)} className="animate-node-glow" style={{ animationDelay: `${i * 0.09 + 0.45}s` }} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /**
  * Hero visual — "Your Own Healing Kit":
- * a glowing dividing cell core with two counter-rotating orbit rings,
+ * an animated golden DNA helix inside two counter-rotating orbit rings,
  * surrounded by glass chips of the body's organ systems (the flyer's motif,
  * redesigned). Hovering a chip highlights it.
  */
@@ -80,27 +163,15 @@ export function HeroVisual() {
         ))}
       </div>
 
-      {/* central dividing cells */}
+      {/* central animated DNA helix */}
       <div className="absolute inset-0 grid place-items-center">
-        <div className="relative h-[44%] w-[44%]">
-          {/* mother cell */}
-          <motion.div
-            className="absolute inset-0 rounded-full border-2 border-gold-300/50 bg-gradient-to-br from-gold-200/25 via-gold-400/10 to-maroon-800/25 backdrop-blur-sm"
-            animate={reduced ? undefined : { scale: [1, 1.05, 1] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span className="absolute left-1/2 top-1/2 h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-200/25" aria-hidden="true" />
-            <span className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-sheen shadow-gold" aria-hidden="true" />
-          </motion.div>
-          {/* daughter cell (division motif) */}
-          <motion.div
-            className="absolute -bottom-5 -right-5 h-[52%] w-[52%] rounded-full border-2 border-gold-300/40 bg-gradient-to-br from-gold-300/20 to-maroon-800/30 backdrop-blur-sm"
-            animate={reduced ? undefined : { x: [0, 10, 0], y: [0, -8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-200/80" aria-hidden="true" />
-          </motion.div>
-        </div>
+        <motion.div
+          className="h-[68%]"
+          animate={reduced ? undefined : { y: [0, -10, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <Helix />
+        </motion.div>
       </div>
 
       {/* organ-system chips */}
