@@ -42,7 +42,7 @@ export function ConditionPage() {
       />
 
       <section className="relative overflow-hidden">
-        <HeroBackdrop />
+        <HeroBackdrop image="/images/hero-cells.jpg" />
         <div className="container-x relative py-14 sm:py-16">
           <Link
             to="/therapies"

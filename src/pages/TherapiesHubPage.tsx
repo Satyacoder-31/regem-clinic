@@ -31,6 +31,7 @@ export function TherapiesHubPage() {
         eyebrow="Therapies"
         title="Stem cell & regenerative therapies, explained simply"
         lead="Each technique collects and prepares your body's own healing material differently. Here's what each one is, where it comes from, and — importantly — whether its use is established or under research."
+        image="/images/lab-cells.jpg"
       />
 
       {/* compliance notice */}

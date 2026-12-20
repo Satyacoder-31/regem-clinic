@@ -90,24 +90,32 @@ export const PILLARS = [
     title: 'Stem Cell & Regenerative Therapies',
     blurb: 'Stem cell, PRP, PRF and exosome-based programmes, evaluated individually.',
     href: '/therapies',
+    image: '/images/lab-cells.jpg',
+    alt: 'Scientist reviewing stem cell cultures in a laboratory',
   },
   {
     id: 'aesthetics',
     title: 'Aesthetics',
     blurb: 'PRP/PRF skin and hair treatments with a clinical, evidence-first approach.',
     href: '/aesthetics',
+    image: '/images/prp-treatment.jpg',
+    alt: 'Clinician performing a laboratory blood test for a PRP preparation',
   },
   {
     id: 'genetics',
     title: 'Genetics',
     blurb: 'Genetic testing and counselling with clear, responsible interpretation.',
     href: '/genetics',
+    image: '/images/dna-genetics.jpg',
+    alt: 'Golden DNA double helix visual',
   },
   {
     id: 'day-care',
     title: 'Day Care Procedures',
     blurb: 'Minor procedures with same-day discharge and structured follow-up.',
     href: '/day-care',
+    image: '/images/daycare-room.jpg',
+    alt: 'Modern clinical procedure room',
   },
 ] as const;
 

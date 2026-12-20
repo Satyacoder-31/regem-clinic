@@ -45,7 +45,7 @@ export function Hero() {
     <section ref={sectionRef} className="relative overflow-hidden">
       {/* ---------- parallax background ---------- */}
       <div ref={bgRef} className="absolute inset-0 -z-10" aria-hidden="true">
-        <HeroBackdrop fadeTo="none" />
+        <HeroBackdrop fadeTo="none" image="/images/hero-cells.jpg" />
       </div>
 
       {/* ---------- floating gold cells (decorative) ---------- */}

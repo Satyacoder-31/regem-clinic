@@ -19,6 +19,7 @@ export function GeneticsPage() {
         eyebrow="Genetics"
         title="Testing & counselling, done responsibly"
         lead={GENETICS_CONTENT.intro}
+        image="/images/dna-genetics.jpg"
       />
 
       <section className="container-x section-pad">

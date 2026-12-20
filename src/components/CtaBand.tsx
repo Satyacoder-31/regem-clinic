@@ -7,7 +7,14 @@ import { Reveal } from '@/components/Reveal';
 export function CtaBand({ heading }: { heading?: string }) {
   return (
     <Reveal className="container-x pb-16">
-      <div className="rounded-4xl bg-brand-gradient px-8 py-10 text-center sm:px-12">
+      <div className="relative overflow-hidden rounded-4xl bg-brand-gradient px-8 py-10 text-center sm:px-12">
+        <div
+          className="absolute inset-0 opacity-30 mix-blend-luminosity"
+          style={{ backgroundImage: 'url(/images/hero-cells.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-maroon-900/60 to-maroon-800/30" aria-hidden="true" />
+        <div className="relative">
         <h2 className="font-serif text-display-md text-cream">
           {heading ?? 'Not sure where to start?'}
         </h2>
@@ -33,6 +40,7 @@ export function CtaBand({ heading }: { heading?: string }) {
         <p className="mx-auto mt-7 max-w-2xl text-xs leading-relaxed text-cream/55">
           {MEDICAL_DISCLAIMER}
         </p>
+        </div>
       </div>
     </Reveal>
   );

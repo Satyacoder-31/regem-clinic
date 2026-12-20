@@ -11,8 +11,15 @@ import { Reveal } from '@/components/Reveal';
  */
 export function TherapiesTeaser() {
   return (
-    <section className="section-pad bg-maroon-800 text-cream" aria-labelledby="tech-heading">
-      <div className="container-x">
+    <section className="section-pad relative overflow-hidden bg-maroon-800 text-cream" aria-labelledby="tech-heading">
+      {/* ambient cellular texture */}
+      <div
+        className="absolute inset-0 opacity-25 mix-blend-luminosity"
+        style={{ backgroundImage: 'url(/images/hero-cells.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-maroon-900/70 via-maroon-800/60 to-maroon-900/80" aria-hidden="true" />
+      <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow text-gold-300">Technology &amp; Sources</p>
           <h2 id="tech-heading" className="mt-3 font-serif text-display-lg">

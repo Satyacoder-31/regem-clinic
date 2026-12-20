@@ -7,15 +7,17 @@ interface PageHeroProps {
   eyebrow: string;
   title: ReactNode;
   lead?: string;
+  /** Ambient background image (brand-toned). Defaults to the cellular macro. */
+  image?: string;
 }
 
 /** Shared inner-page hero on the new maroon-luxe backdrop. */
-export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
+export function PageHero({ eyebrow, title, lead, image = '/images/hero-cells.jpg' }: PageHeroProps) {
   const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden">
-      <HeroBackdrop />
+      <HeroBackdrop image={image} />
 
       <div className="container-x relative py-14 sm:py-16 lg:py-20">
         <motion.p

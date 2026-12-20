@@ -17,6 +17,7 @@ export function DayCarePage() {
         eyebrow="Day Care Procedures"
         title="In and out the same day, with a plan for after"
         lead={DAYCARE_CONTENT.intro}
+        image="/images/daycare-room.jpg"
       />
 
       <section className="container-x section-pad grid gap-10 lg:grid-cols-2">

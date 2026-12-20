@@ -10,13 +10,11 @@ const RINGS = [280, 440, 620, 820, 1020];
  * fade into the page background.
  * Renders as an absolutely-positioned layer; parent must be `relative overflow-hidden`.
  */
-export function HeroBackdrop({
-  className,
-  fadeTo = 'cream',
-}: {
+export function HeroBackdrop({ className, fadeTo = 'cream', image }: {
   className?: string;
   /** 'cream' fades the bottom edge into the page background; 'none' ends hard (e.g. before a dark band). */
   fadeTo?: 'cream' | 'none';
+  image?: string;
 }) {
   const reduced = useReducedMotion();
 
@@ -32,6 +30,23 @@ export function HeroBackdrop({
             'linear-gradient(155deg, #2C0708 0%, #7A0F12 52%, #610B0E 100%)',
         }}
       />
+
+      {/* ambient imagery, tone-unified with the brand gradient */}
+      {image && (
+        <>
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-45 mix-blend-luminosity"
+            style={{ backgroundImage: `url(${image})` }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(100deg, rgba(44,7,8,0.85) 0%, rgba(122,15,18,0.55) 55%, rgba(97,11,14,0.35) 100%)',
+            }}
+          />
+        </>
+      )}
 
       {/* concentric cell-membrane ripple rings (top right) */}
       <div className="absolute -right-44 -top-56">

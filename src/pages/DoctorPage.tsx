@@ -18,6 +18,7 @@ export function DoctorPage() {
         eyebrow="Your Doctor"
         title={DOCTOR_PROFILE.name}
         lead={DOCTOR_PROFILE.degrees}
+        image="/images/consultation.jpg"
       />
 
       <section className="container-x section-pad grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

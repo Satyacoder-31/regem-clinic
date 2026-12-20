@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ShieldCheck, HeartHandshake } from 'lucide-react';
-import { PageHero } from '@/components/PageHero';
+import { CheckCircle2, ShieldCheck, HeartHandshake } from 'lucide-react';import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { Reveal } from '@/components/Reveal';
 import { Seo } from '@/components/Seo';
@@ -18,6 +17,7 @@ export function AboutPage() {
         eyebrow="About ReGenM"
         title="A clinic built on evaluation first, promises never"
         lead={ABOUT.story}
+        image="/images/clinic-interior.jpg"
       />
 
       <section className="container-x section-pad grid gap-10 lg:grid-cols-2">
@@ -44,26 +44,31 @@ export function AboutPage() {
         </Reveal>
       </section>
 
-      {/* PENDING ASSET: real facility photos for this gallery strip */}
+      {/* PENDING ASSET: real facility photos replace these illustrative samples */}
       <section className="container-x pb-16">
         <Reveal>
           <div className="card overflow-hidden">
             <div className="grid gap-1 sm:grid-cols-3">
-              {['Reception', 'Procedure area', 'Consultation room'].map((label) => (
-                <div
-                  key={label}
-                  className="flex aspect-[4/3] flex-col items-center justify-center bg-gradient-to-br from-maroon-600/10 to-gold-500/10 text-center"
-                >
-                  <ShieldCheck className="h-8 w-8 text-maroon-600/40" aria-hidden="true" />
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-muted">
-                    {label}
-                  </p>
-                  <p className="mt-1 text-[0.6rem] text-charcoal-muted/70">photo pending</p>
-                </div>
+              {[
+                { src: '/images/clinic-interior.jpg', label: 'Procedure room' },
+                { src: '/images/consultation.jpg', label: 'Consultation' },
+                { src: '/images/daycare-room.jpg', label: 'Day-care suite' },
+              ].map((img) => (
+                <figure key={img.label} className="relative">
+                  <img
+                    src={img.src}
+                    alt={`${img.label} — illustrative clinic interior image`}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <figcaption className="absolute bottom-3 left-3 rounded-full bg-maroon-900/60 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-cream backdrop-blur">
+                    {img.label}
+                  </figcaption>
+                </figure>
               ))}
             </div>
             <p className="border-t border-charcoal/10 bg-cream-light px-6 py-4 text-sm leading-relaxed text-charcoal-muted">
-              {ABOUT.facility} <em>(Real facility photos pending from the clinic.)</em>
+              {ABOUT.facility} <em>(Illustrative images — the clinic's own facility photos will replace these before launch.)</em>
             </p>
           </div>
         </Reveal>

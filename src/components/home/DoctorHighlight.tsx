@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GraduationCap, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CLINIC } from '@/lib/constants';
 import { Reveal } from '@/components/Reveal';
 
@@ -12,24 +12,21 @@ export function DoctorHighlight() {
     <section className="section-pad bg-cream-dark/60" aria-labelledby="doctor-heading">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Reveal>
-          <div className="relative mx-auto max-w-sm overflow-hidden rounded-4xl bg-brand-gradient shadow-card">
-            {/* clip-path style reveal placeholder frame */}
-            <div className="aspect-[4/5] w-full bg-gradient-to-br from-maroon-600/80 to-gold-500/60">
-              <div className="flex h-full items-center justify-center text-center text-cream/80">
-                <div>
-                  <GraduationCap className="mx-auto h-10 w-10 text-gold-300" aria-hidden="true" />
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em]">
-                    Portrait photo pending
-                  </p>
-                  <p className="mt-1 text-[0.65rem] opacity-75">
-                    to be supplied &amp; approved by the doctor
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="relative mx-auto max-w-sm overflow-hidden rounded-4xl shadow-card">
+            {/* Illustrative stock photo — Dr. Bhaskar's approved portrait is pending */}
+            <img
+              src="/images/consultation.jpg"
+              alt="Doctor consulting a patient at a desk in a warm, modern clinic (illustrative image)"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-maroon-900/45 via-maroon-900/10 to-maroon-900/70" aria-hidden="true" />
             <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-cream/90 p-4 backdrop-blur">
               <p className="font-serif text-lg text-maroon-700">{CLINIC.doctor.name}</p>
               <p className="text-xs text-charcoal-muted">{CLINIC.doctor.degrees}</p>
+              <p className="mt-2 text-[0.6rem] uppercase tracking-[0.15em] text-charcoal-muted/80">
+                Illustrative image — approved portrait to follow
+              </p>
             </div>
           </div>
         </Reveal>

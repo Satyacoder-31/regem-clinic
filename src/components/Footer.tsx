@@ -116,6 +116,14 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+            <a
+              href="/image-credits.txt"
+              className="transition-colors hover:text-gold-300"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Photo credits
+            </a>
           </nav>
         </div>
       </div>

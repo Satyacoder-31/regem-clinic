@@ -17,6 +17,7 @@ export function AestheticsPage() {
         eyebrow="Aesthetics"
         title="Clinical aesthetics: PRP & PRF for skin and hair"
         lead={AESTHETICS_CONTENT.intro}
+        image="/images/prp-treatment.jpg"
       />
 
       <section className="container-x section-pad">
